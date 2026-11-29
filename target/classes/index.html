@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7fb">
+  <title>Recursiva — Laboratorio de algoritmos</title>
+  <script>
+    (()=>{const saved=localStorage.getItem("recursiva-theme");const theme=saved||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=theme})();
+  </script>
+  <style>
+    :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#20243a;background:#f6f7fb;font-synthesis:none;text-rendering:optimizeLegibility;--ink:#20243a;--muted:#858ba1;--line:#e9eaf1;--purple:#6857e8;--purple-light:#f0edff;--green:#249879;--shadow:0 12px 32px #25305b0b;--surface:#fff;--canvas:#f6f7fb;--soft:#f8f8fc}
+    :root[data-theme="dark"]{color:#edf0ff;background:#111421;--ink:#edf0ff;--muted:#9ba2b8;--line:#292d40;--purple:#9587ff;--purple-light:#2c294d;--green:#56cfa9;--shadow:0 16px 40px #00000035;--surface:#191d2d;--canvas:#111421;--soft:#202437}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--canvas);color:var(--ink);transition:background .25s,color .25s}button,input{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:grid;grid-template-columns:276px minmax(0,1fr)}
+    aside{background:#fff;border-right:1px solid var(--line);padding:26px 18px;display:flex;flex-direction:column;min-height:100vh;position:sticky;top:0;height:100vh;overflow-y:auto}
+    .brand{display:flex;align-items:center;gap:12px;padding:2px 9px 26px}.brand-mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(145deg,#8274ff,#5a48d4);display:grid;place-items:center;color:white;box-shadow:0 6px 14px #6857e844}.brand-mark svg{width:22px}.brand-name{font-weight:760;letter-spacing:-.5px;font-size:17px}.brand-caption{font-size:11px;color:var(--muted);margin-top:2px}
+    .search{position:relative;margin:0 3px 25px}.search svg{position:absolute;left:12px;top:12px;width:16px;color:#979caf}.search input{width:100%;height:40px;padding:0 11px 0 37px;border:1px solid var(--line);border-radius:10px;background:#fafbfe;outline:none;font-size:12px}.search input:focus,.field input:focus{border-color:#a59af6;box-shadow:0 0 0 3px #6857e817}
+    .nav-group{margin-bottom:20px}.nav-title{font-size:10px;font-weight:750;letter-spacing:1.05px;text-transform:uppercase;color:#9da1b1;padding:0 10px 8px}.nav-item{width:100%;display:flex;align-items:center;gap:11px;border:0;background:transparent;color:#62677d;text-align:left;border-radius:9px;padding:9px 10px;font-size:12.5px;margin:2px 0;transition:.16s}.nav-item:hover{background:#f7f6ff;color:var(--purple)}.nav-item.active{background:var(--purple-light);color:#5d4bd7;font-weight:650}.nav-num{width:22px;height:22px;border-radius:7px;background:#f0f1f6;display:grid;place-items:center;font-size:10px;color:#8a8fa2}.active .nav-num{background:#ded9ff;color:#5748d1}.nav-label{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nav-bottom{margin-top:auto;border-top:1px solid var(--line);padding:17px 9px 0;color:#979caf;font-size:11px;line-height:1.6}.nav-bottom strong{color:#62677d;font-weight:650}
+    main{min-width:0;padding:27px clamp(22px,4vw,58px) 50px;max-width:1550px;width:100%;margin:auto}.topbar{height:36px;display:flex;align-items:center;justify-content:space-between;margin-bottom:32px}.crumb{font-size:12px;color:#9398aa}.crumb b{color:#575d74;font-weight:600}.status{display:flex;align-items:center;gap:7px;color:#6b7487;font-size:11px;border:1px solid var(--line);background:#fff;padding:7px 10px;border-radius:20px}.dot{width:7px;height:7px;border-radius:50%;background:#32ba91;box-shadow:0 0 0 3px #32ba911e}
+    .welcome{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:25px;gap:16px}.eyebrow{display:flex;align-items:center;gap:7px;color:#6b5bdf;font-size:11px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;margin-bottom:10px}.eyebrow span{height:1px;width:22px;background:#a79cf3}.welcome h1{font-size:clamp(25px,3vw,34px);line-height:1.15;letter-spacing:-1.25px;margin:0;color:#242840}.welcome p{color:#858ba1;font-size:13px;margin:9px 0 0}.counter{background:white;border:1px solid var(--line);border-radius:11px;padding:10px 14px;color:#74798e;font-size:11px;white-space:nowrap;box-shadow:var(--shadow)}.counter strong{font-size:15px;color:#5d4bd7;margin-right:5px}
+    .workspace{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(320px,.92fr);gap:18px;align-items:start}.card{background:white;border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}.exercise-card{padding:24px 25px 22px}.card-kicker{font-size:10px;letter-spacing:.9px;font-weight:750;color:#969bad;text-transform:uppercase}.exercise-heading{display:flex;gap:14px;align-items:flex-start;margin:11px 0 8px}.exercise-icon{flex:0 0 40px;height:40px;border-radius:12px;background:#f0edff;color:#6554dc;display:grid;place-items:center;font-size:19px}.exercise-heading h2{font-size:20px;letter-spacing:-.55px;margin:0 0 5px;color:#292d45}.exercise-heading p{font-size:12.5px;color:#858ba1;margin:0;line-height:1.55}.concepts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:19px 0 23px}.concept{border-radius:10px;padding:12px 13px;background:#f8f8fc;border:1px solid #f0f0f6;min-height:76px}.concept.base{background:#f1faf7;border-color:#e4f4ee}.concept-label{font-size:10px;font-weight:750;letter-spacing:.55px;text-transform:uppercase;color:#269575;display:flex;align-items:center;gap:6px;margin-bottom:6px}.concept.rec .concept-label{color:#6757df}.concept p{font-size:11px;color:#777d91;line-height:1.45;margin:0}
+    .form-title{font-weight:700;font-size:12px;color:#42475e;margin-bottom:12px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field.full{grid-column:1/-1}.field label{display:block;font-size:11px;font-weight:650;color:#62677c;margin:0 0 6px}.field input{width:100%;height:39px;border-radius:8px;border:1px solid #e6e7ef;padding:0 11px;color:#30354a;outline:none;background:#fff;font-size:12px;transition:.15s}.field .hint{font-weight:400;color:#a0a4b2;margin-left:4px}.form-actions{display:flex;align-items:center;gap:9px;margin-top:18px}.primary{border:0;border-radius:9px;background:#6857e8;color:white;height:41px;padding:0 16px;font-weight:650;font-size:12px;display:inline-flex;align-items:center;gap:8px;box-shadow:0 5px 12px #6857e82c;transition:background .15s,transform .15s}.primary:hover{background:#5948d5;transform:translateY(-1px)}.primary:disabled{opacity:.68;cursor:wait;transform:none}.primary svg{width:15px}.secondary{height:40px;border:1px solid var(--line);background:white;color:#777c90;border-radius:9px;padding:0 13px;font-size:12px}.secondary:hover{background:#f8f8fb;color:#41465d}
+    .right-column{display:grid;gap:17px}.result-card{padding:20px 21px;min-height:167px}.result-top{display:flex;justify-content:space-between;align-items:center}.result-title{display:flex;align-items:center;gap:8px;font-weight:700;color:#444960;font-size:12px}.result-icon{width:26px;height:26px;background:#eef9f5;border-radius:8px;display:grid;place-items:center;color:#239878;font-size:13px}.result-pill{font-size:9px;text-transform:uppercase;letter-spacing:.6px;background:#f3f4f8;color:#8d92a4;padding:5px 8px;border-radius:20px}.result-value{font-size:17px;line-height:1.45;font-weight:700;letter-spacing:-.3px;color:#272c43;margin:15px 0 7px;overflow-wrap:anywhere}.result-hint{font-size:11px;color:#999eae}.placeholder{border:1px dashed #e4e5ed;background:#fafbfe;color:#9a9fb0;border-radius:9px;padding:13px;font-size:11px;line-height:1.55;margin-top:14px}.visual{margin-top:14px}.trace-card{padding:18px 20px}.trace-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}.trace-name{font-size:12px;font-weight:700;color:#454a60;display:flex;gap:8px;align-items:center}.trace-name svg{width:15px;color:#8172e8}.trace-count{font-size:10px;color:#a0a4b2}.trace{margin:0;max-height:255px;overflow:auto;background:#292d40;color:#d9def1;border-radius:9px;padding:14px 15px;font-family:"SFMono-Regular",Consolas,monospace;font-size:10.5px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}.trace-empty{background:#f8f8fc;color:#a0a4b2;text-align:center;padding:27px 12px;border-radius:9px;font-size:11px}
+    .maze{display:grid;grid-template-columns:repeat(5,34px);gap:5px;justify-content:center;padding:13px;background:#fafaff;border:1px solid #eeeefa;border-radius:10px}.cell{width:34px;height:34px;border-radius:7px;background:#fff;border:1px solid #e9eaf1;display:grid;place-items:center;color:#adb1c1;font-size:10px}.cell.wall{background:#34374d;border-color:#34374d}.cell.path{background:#d9f4e9;border-color:#bce9d7;color:#218968}.cell.start,.cell.exit{background:#6857e8;color:#fff;border-color:#6857e8;font-weight:750}.legend{display:flex;justify-content:center;gap:14px;margin-top:9px;font-size:9px;color:#858ba1}.legend span{display:flex;align-items:center;gap:5px}.legend i{width:8px;height:8px;border-radius:2px;background:#34374d}.legend .lg-path{background:#a9e3ce}.legend .lg-end{background:#6857e8}
+    .moves{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.move{background:#f8f8fc;border:1px solid #eeeef4;border-radius:8px;text-align:center;padding:9px 5px;font-size:10px;color:#555b72}.move b{color:#6857e8;display:block;font-size:9px;margin-bottom:3px}.tree{display:flex;flex-direction:column;align-items:center;gap:10px;padding:9px 0 2px}.tree-row{display:flex;align-items:center;justify-content:center;gap:18px}.tree-node{width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:#eeeaff;border:1px solid #dcd5ff;color:#5d4bd7;font-size:11px;font-weight:700}.tree-node.root{background:#6857e8;border-color:#6857e8;color:#fff}.traversals{display:grid;gap:7px;margin-top:13px}.traversal{display:grid;grid-template-columns:65px 1fr;gap:8px;align-items:center;font-size:9px;color:#82879a}.traversal b{color:#5d4bd7}.sequence{display:flex;flex-wrap:wrap;gap:4px}.sequence i{font-style:normal;padding:3px 5px;border-radius:4px;background:#f1efff;color:#5d4bd7;font-weight:650}
+    .permutations{display:flex;flex-wrap:wrap;gap:6px;max-height:125px;overflow:auto}.perm{background:#f1efff;color:#6252d6;padding:5px 8px;border-radius:6px;font-size:10px;font-weight:650}.notice{font-size:11px;color:#ad5261;background:#fff2f3;border:1px solid #f8dfe2;padding:10px 12px;border-radius:8px;margin-top:14px}.hidden{display:none!important}.mobile-header{display:none}
+    .topbar-actions{display:flex;align-items:center;gap:9px}.theme-toggle{height:34px;min-width:34px;border:1px solid var(--line);background:var(--surface);color:#656b82;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0 10px;box-shadow:0 4px 12px #25305b08;transition:.18s}.theme-toggle:hover{border-color:#bcb5f4;transform:translateY(-1px)}.theme-toggle svg{width:15px;height:15px}.theme-toggle .theme-label{font-size:10.5px;font-weight:700}
+    :root[data-theme="dark"] aside,:root[data-theme="dark"] .card,:root[data-theme="dark"] .counter,:root[data-theme="dark"] .status,:root[data-theme="dark"] .search input,:root[data-theme="dark"] .field input,:root[data-theme="dark"] .secondary,:root[data-theme="dark"] .theme-toggle,:root[data-theme="dark"] .menu-toggle{background:var(--surface);border-color:var(--line)}
+    :root[data-theme="dark"] aside,:root[data-theme="dark"] .welcome h1,:root[data-theme="dark"] .exercise-heading h2,:root[data-theme="dark"] .result-value,:root[data-theme="dark"] .brand-name,:root[data-theme="dark"] .form-title,:root[data-theme="dark"] .field label,:root[data-theme="dark"] .result-title,:root[data-theme="dark"] .trace-name,:root[data-theme="dark"] .counter strong{color:var(--ink)}
+    :root[data-theme="dark"] .welcome p,:root[data-theme="dark"] .exercise-heading p,:root[data-theme="dark"] .crumb,:root[data-theme="dark"] .status,:root[data-theme="dark"] .counter,:root[data-theme="dark"] .nav-item,:root[data-theme="dark"] .theme-toggle,:root[data-theme="dark"] .result-hint,:root[data-theme="dark"] .trace-count{color:var(--muted)}
+    :root[data-theme="dark"] .concept,:root[data-theme="dark"] .placeholder,:root[data-theme="dark"] .trace-empty,:root[data-theme="dark"] .move,:root[data-theme="dark"] .maze,:root[data-theme="dark"] .permutations .perm{background:var(--soft);border-color:var(--line)}
+    :root[data-theme="dark"] .concept.base{background:#182e2a;border-color:#26483f}:root[data-theme="dark"] .concept.rec{background:#24233e;border-color:#35345c}
+    :root[data-theme="dark"] .concept p,:root[data-theme="dark"] .field input,:root[data-theme="dark"] .search input,:root[data-theme="dark"] .secondary,:root[data-theme="dark"] .move,:root[data-theme="dark"] .cell{color:#cbd1e6}
+    :root[data-theme="dark"] .nav-item:hover,:root[data-theme="dark"] .secondary:hover{background:#24283a;color:#b8afff}:root[data-theme="dark"] .nav-item.active{background:var(--purple-light);color:#c1baff}
+    :root[data-theme="dark"] .nav-num{background:#272b3d;color:#adb3ca}:root[data-theme="dark"] .active .nav-num{background:#45416d;color:#d1ccff}
+    :root[data-theme="dark"] .result-icon{background:#20382f;color:#62d3ad}:root[data-theme="dark"] .result-pill{background:#262a3b;color:#b2b7ca}
+    :root[data-theme="dark"] .field input,:root[data-theme="dark"] .search input{background:#151927}:root[data-theme="dark"] .field input:focus,:root[data-theme="dark"] .search input:focus{border-color:#7d70e8;box-shadow:0 0 0 3px #9587ff1c}
+    :root[data-theme="dark"] .cell{background:#202437;border-color:#30354a}:root[data-theme="dark"] .cell.wall{background:#090b12;border-color:#090b12}:root[data-theme="dark"] .cell.path{background:#1d493d;border-color:#2d6757;color:#85ddbd}:root[data-theme="dark"] .cell.start,:root[data-theme="dark"] .cell.exit{background:#6857e8;border-color:#6857e8;color:white}
+    :root[data-theme="dark"] .trace-empty{color:#aeb4c8}:root[data-theme="dark"] .notice{background:#3a2028;border-color:#5a303b;color:#ffb1bc}
+    @media(max-width:1050px){.app{grid-template-columns:235px minmax(0,1fr)}aside{padding-left:13px;padding-right:13px}main{padding-left:25px;padding-right:25px}.workspace{grid-template-columns:minmax(0,1fr)}.right-column{grid-template-columns:1fr 1fr;align-items:start}.result-card{min-height:167px}.trace-card{grid-column:1/-1}}
+    @media(max-width:680px){.app{display:block}aside{position:fixed;z-index:5;left:-290px;top:0;width:276px;height:100dvh;transition:left .2s;box-shadow:15px 0 45px #25284820}.app.menu-open aside{left:0}.mobile-header{display:flex;align-items:center;gap:10px;margin-right:auto}.menu-toggle{border:1px solid var(--line);background:white;border-radius:8px;width:34px;height:33px;color:#656a80}.topbar{margin-bottom:23px}.topbar>.crumb{display:none}.topbar{justify-content:flex-end}main{padding:17px 15px 36px}.welcome{align-items:flex-start;flex-direction:column;margin-bottom:18px}.counter{display:none}.workspace{gap:13px}.exercise-card{padding:19px 16px}.concepts{gap:7px}.concept{padding:10px}.right-column{grid-template-columns:1fr}.trace-card{grid-column:auto}.fields{grid-template-columns:1fr}.field.full{grid-column:auto}.exercise-heading h2{font-size:18px}.status{display:none}.theme-toggle{width:34px;padding:0}.theme-toggle .theme-label{display:none}.result-card{min-height:0}}
+  </style>
+</head>
+<body>
+<div class="app" id="app">
+  <aside>
+    <div class="brand">
+      <div class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5h4v4H5zM15 15h4v4h-4zM9 7h3a3 3 0 0 1 3 3v5M12 12l3 3"/></svg></div>
+      <div><div class="brand-name">recursiva<span style="color:#6857e8">.</span></div><div class="brand-caption">Laboratorio de algoritmos</div></div>
+    </div>
+    <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="search" type="search" placeholder="Buscar ejercicio..." aria-label="Buscar ejercicio"></label>
+    <nav id="navigation"></nav>
+    <div class="nav-bottom"><strong>Aprender haciendo.</strong><br>Explora cómo cada problema se divide en pasos más pequeños.</div>
+  </aside>
+  <main>
+    <div class="topbar">
+      <div class="mobile-header"><button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button><span class="brand-name">recursiva<span style="color:#6857e8">.</span></span></div>
+      <div class="crumb">Inicio&nbsp; / &nbsp;<b>Laboratorio</b></div>
+      <div class="topbar-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Cambiar a tema oscuro" title="Cambiar tema">
+          <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
+          <span class="theme-label" id="themeLabel">Oscuro</span>
+        </button>
+        <div class="status"><span class="dot"></span> Motor recursivo listo</div>
+      </div>
+    </div>
+    <section class="welcome">
+      <div><div class="eyebrow"><span></span> LABORATORIO INTERACTIVO</div><h1>Piensa en pequeño.<br>Resuelve en grande.</h1><p>Explora 20 algoritmos y sigue cada llamada recursiva paso a paso.</p></div>
+      <div class="counter"><strong>20</strong> ejercicios disponibles</div>
+    </section>
+    <section class="workspace">
+      <article class="card exercise-card">
+        <div class="card-kicker" id="categoryLabel">NÚMEROS · EJERCICIO 01</div>
+        <div class="exercise-heading"><div class="exercise-icon" id="exerciseIcon">↗</div><div><h2 id="exerciseTitle"></h2><p id="exerciseDescription"></p></div></div>
+        <div class="concepts">
+          <div class="concept base"><div class="concept-label"><span>●</span> Caso base</div><p id="baseText"></p></div>
+          <div class="concept rec"><div class="concept-label"><span>↻</span> Caso recursivo</div><p id="recursiveText"></p></div>
+        </div>
+        <div class="form-title">Configura tus datos</div>
+        <form id="exerciseForm"><div class="fields" id="fields"></div>
+          <div class="form-actions"><button class="primary" id="runButton" type="submit"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span>Ejecutar recursividad</span></button><button class="secondary" id="clearButton" type="button">Limpiar</button></div>
+        </form>
+        <div id="errorBox" class="notice hidden"></div>
+      </article>
+      <div class="right-column">
+        <article class="card result-card">
+          <div class="result-top"><div class="result-title"><span class="result-icon">✓</span> Resultado</div><span class="result-pill" id="resultStatus">EN ESPERA</span></div>
+          <div class="result-value" id="resultValue">Tu resultado aparecerá aquí</div><div class="result-hint" id="resultHint">Completa los datos y ejecuta el algoritmo.</div>
+          <div id="visual" class="visual hidden"></div>
+          <div id="resultPlaceholder" class="placeholder">Cada solución recursiva comienza con un caso pequeño y avanza hasta resolver el problema.</div>
+        </article>
+        <article class="card trace-card"><div class="trace-head"><div class="trace-name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg> Traza de ejecución</div><span class="trace-count" id="traceCount">0 pasos</span></div><pre class="trace hidden" id="trace"></pre><div class="trace-empty" id="traceEmpty">Aquí verás cómo el algoritmo se llama a sí mismo.</div></article>
+      </div>
+    </section>
+  </main>
+</div>
+<script>
+  const ejercicios = [
+    {id:1,categoria:"Números",icon:"↗",titulo:"Contar del 1 al N",descripcion:"Recorre los números en orden ascendente usando una llamada por cada valor.",base:"El contador supera N: ya no quedan números por mostrar.",rec:"Muestra el número actual y llama al método con el siguiente.",campos:[["n","Número N","7","El conteo llega hasta N."]]},
+    {id:2,categoria:"Números",icon:"↘",titulo:"Contar de N a 1",descripcion:"Desciende desde N hasta uno; cada llamada reduce el contador.",base:"N es menor que 1: la secuencia termina.",rec:"Muestra N y continúa con N − 1.",campos:[["n","Número N","7","Valor inicial del conteo."]]},
+    {id:3,categoria:"Números",icon:"∑",titulo:"Suma de naturales",descripcion:"Suma los enteros desde uno hasta N descomponiendo la suma.",base:"La suma hasta cero es cero.",rec:"S(N) = N + S(N − 1).",campos:[["n","Número N","8","Límite superior de la suma."]]},
+    {id:4,categoria:"Números",icon:"!",titulo:"Factorial",descripcion:"Calcula el producto de todos los enteros positivos hasta N.",base:"0! = 1.",rec:"N! = N × (N − 1)!.",campos:[["n","Número N","6","Entre 0 y 20."]]},
+    {id:5,categoria:"Números",icon:"xⁿ",titulo:"Potencia",descripcion:"Multiplica la base por sí misma tantas veces como indique el exponente.",base:"Cualquier base elevada a cero vale uno.",rec:"bⁿ = b × bⁿ⁻¹.",campos:[["base","Base","2","Número que se elevará."],["exponente","Exponente","8","Entero de 0 a 63."]]},
+    {id:6,categoria:"Números",icon:"φ",titulo:"Fibonacci",descripcion:"Obtén el término N de Fibonacci con una recursión que conserva los términos previos.",base:"F(0) = 0.",rec:"Avanza llevando el término actual y el siguiente.",campos:[["n","Posición N","10","Posición entre 0 y 92."]]},
+    {id:7,categoria:"Números",icon:"＋",titulo:"Suma de dígitos",descripcion:"Descompone un entero y acumula sus dígitos desde el último.",base:"Un número de un solo dígito aporta su propio valor.",rec:"Suma el último dígito con la suma del número restante.",campos:[["n","Número entero","4827","Ingresa un entero no negativo."]]},
+    {id:8,categoria:"Números",icon:"⇄",titulo:"Invertir número",descripcion:"Construye el número invertido trasladando un dígito por llamada.",base:"Cuando no quedan dígitos, se devuelve el acumulado.",rec:"Añade el último dígito al acumulado y reduce el número.",campos:[["n","Número entero","12340","Ingresa un entero no negativo."]]},
+    {id:9,categoria:"Números",icon:"#",titulo:"Contar dígitos",descripcion:"Cuenta cuántas cifras tiene un entero, incluyendo números negativos.",base:"Los valores entre −9 y 9 tienen un dígito.",rec:"Elimina una cifra y suma uno al conteo.",campos:[["n","Número entero","70521","Puede ser positivo o negativo."]]},
+    {id:10,categoria:"Números",icon:"÷",titulo:"Máximo común divisor",descripcion:"Aplica el algoritmo de Euclides para hallar el mayor divisor común.",base:"Si el segundo valor es cero, el primero es el MCD.",rec:"mcd(a, b) = mcd(b, a mod b).",campos:[["a","Primer número","48","Entero."],["b","Segundo número","18","Entero."]]},
+    {id:11,categoria:"Cadenas",icon:"↶",titulo:"Invertir cadena",descripcion:"Invierte una palabra moviendo su primer carácter al final.",base:"Una cadena de cero o un carácter ya está invertida.",rec:"Invierte el resto de la cadena y agrega el primer carácter.",campos:[["texto","Cadena","recursividad","Hasta 500 caracteres."]]},
+    {id:12,categoria:"Cadenas",icon:"◇",titulo:"Palíndromo",descripcion:"Comprueba si una palabra se lee igual desde ambos extremos.",base:"Los índices se encuentran: todos los pares coincidieron.",rec:"Compara ambos extremos y avanza hacia el centro.",campos:[["texto","Palabra","reconocer","La comparación no distingue mayúsculas."]]},
+    {id:13,categoria:"Arreglos",icon:"⌕",titulo:"Buscar elemento",descripcion:"Busca un valor recorriendo un arreglo elemento por elemento.",base:"Se llegó al final: el valor no está presente.",rec:"Compara el valor actual y continúa con el siguiente índice.",campos:[["arreglo","Elementos separados por comas","4, 8, 2, 9, 5","Ejemplo: 4, 8, 2, 9."],["objetivo","Número a buscar","9","Valor que quieres localizar."]]},
+    {id:14,categoria:"Arreglos",icon:"Σ",titulo:"Sumar arreglo",descripcion:"Suma los valores del vector combinando cada elemento con el resto.",base:"La suma del segmento vacío es cero.",rec:"Suma el elemento actual y el resultado del segmento siguiente.",campos:[["arreglo","Elementos separados por comas","4, 8, 2, 9, 5","Hasta 200 enteros."]]},
+    {id:15,categoria:"Arreglos",icon:"↑",titulo:"Encontrar máximo",descripcion:"Reduce el arreglo comparando cada valor con el máximo parcial.",base:"El máximo de un segmento con un elemento es ese elemento.",rec:"Compara el último elemento con el máximo del segmento anterior.",campos:[["arreglo","Elementos separados por comas","4, 8, 2, 9, 5","Hasta 200 enteros."]]},
+    {id:16,categoria:"Algoritmos Avanzados",icon:"♜",titulo:"Torres de Hanoi",descripcion:"Traslada una torre completa respetando la regla de no poner un disco grande sobre uno pequeño.",base:"Un disco se mueve directamente a la torre destino.",rec:"Mueve N−1 discos, traslada el mayor y vuelve a mover N−1.",campos:[["n","Número de discos","3","Entre 1 y 10."]]},
+    {id:17,categoria:"Algoritmos Avanzados",icon:"⌖",titulo:"Búsqueda binaria",descripcion:"Encuentra un elemento en un arreglo ordenado descartando la mitad en cada paso.",base:"El intervalo vacío indica que el elemento no existe.",rec:"Compara el centro y busca recursivamente en la mitad correcta.",campos:[["arreglo","Arreglo ordenado, separado por comas","1, 3, 5, 7, 9, 11","Debe estar ordenado de menor a mayor."],["objetivo","Número a buscar","7","Valor que quieres localizar."]]},
+    {id:18,categoria:"Algoritmos Avanzados",icon:"✳",titulo:"Permutaciones",descripcion:"Genera todas las ordenaciones posibles de los caracteres de una palabra.",base:"Cuando no quedan letras, se registra una permutación.",rec:"Elige cada carácter disponible y recurre con él marcado.",campos:[["texto","Palabra","sol","Hasta 8 caracteres."]]},
+    {id:19,categoria:"Algoritmos Avanzados",icon:"▦",titulo:"Laberinto",descripcion:"Busca un camino entre la entrada y la salida explorando celdas vecinas.",base:"Descarta paredes, celdas visitadas o posiciones fuera del tablero; termina al llegar a la salida.",rec:"Explora recursivamente las cuatro direcciones y retrocede si no hay salida.",campos:[]},
+    {id:20,categoria:"Algoritmos Avanzados",icon:"⑂",titulo:"Árbol binario",descripcion:"Recorre el árbol de ejemplo en preorden, inorden y postorden.",base:"Un nodo nulo representa un subárbol vacío.",rec:"Visita los nodos en el orden que define cada recorrido.",campos:[]}
+  ];
+  const grupos=["Números","Cadenas","Arreglos","Algoritmos Avanzados"];
+  let actual=ejercicios[0];
+  const $=s=>document.querySelector(s);
+
+  function aplicarTema(theme){
+    const esOscuro=theme==="dark";
+    document.documentElement.dataset.theme=theme;
+    document.querySelector('meta[name="theme-color"]').setAttribute("content",esOscuro?"#111421":"#f6f7fb");
+    const toggle=$("#themeToggle"), icon=$("#themeIcon"), label=$("#themeLabel");
+    toggle.setAttribute("aria-label",esOscuro?"Cambiar a tema claro":"Cambiar a tema oscuro");
+    label.textContent=esOscuro?"Claro":"Oscuro";
+    icon.innerHTML=esOscuro
+      ?'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/>'
+      :'<path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/>';
+  }
+  const temaGuardado=localStorage.getItem("recursiva-theme");
+  aplicarTema(temaGuardado||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));
+  $("#themeToggle").addEventListener("click",()=>{
+    const nuevo=document.documentElement.dataset.theme==="dark"?"light":"dark";
+    aplicarTema(nuevo);
+    localStorage.setItem("recursiva-theme",nuevo);
+  });
+
+  function dibujarNavegacion(filtro=""){
+    const nav=$("#navigation"); nav.innerHTML="";
+    grupos.forEach(grupo=>{
+      const lista=ejercicios.filter(e=>e.categoria===grupo&&(`${e.titulo} ${e.id}`.toLowerCase().includes(filtro.toLowerCase())));
+      if(!lista.length)return;
+      const seccion=document.createElement("section");seccion.className="nav-group";
+      const titulo=document.createElement("div");titulo.className="nav-title";titulo.textContent=grupo;seccion.appendChild(titulo);
+      lista.forEach(e=>{
+        const boton=document.createElement("button");boton.className="nav-item"+(actual.id===e.id?" active":"");boton.innerHTML=`<span class="nav-num">${String(e.id).padStart(2,"0")}</span><span class="nav-label"></span>`;
+        boton.querySelector(".nav-label").textContent=e.titulo;boton.addEventListener("click",()=>seleccionar(e.id));seccion.appendChild(boton);
+      });
+      nav.appendChild(seccion);
+    });
+  }
+  function seleccionar(id){
+    actual=ejercicios.find(e=>e.id===id);$("#categoryLabel").textContent=`${actual.categoria.toUpperCase()} · EJERCICIO ${String(id).padStart(2,"0")}`;
+    $("#exerciseIcon").textContent=actual.icon;$("#exerciseTitle").textContent=actual.titulo;$("#exerciseDescription").textContent=actual.descripcion;
+    $("#baseText").textContent=actual.base;$("#recursiveText").textContent=actual.rec;dibujarNavegacion($("#search").value);$("#app").classList.remove("menu-open");limpiar();
+    const fields=$("#fields");fields.innerHTML="";
+    actual.campos.forEach(([name,label,value,hint])=>{
+      const wrap=document.createElement("div");wrap.className="field"+(name==="arreglo"||name==="texto"?" full":"");
+      const lbl=document.createElement("label");lbl.htmlFor=`field-${name}`;lbl.textContent=label;
+      const input=document.createElement("input");input.id=`field-${name}`;input.name=name;input.value=value;input.dataset.default=value;input.autocomplete="off";input.setAttribute("aria-label",label);
+      if(["n","base","exponente","a","b","objetivo"].includes(name)){input.type="number";input.step="1";}
+      if(name==="texto"||name==="arreglo"){input.type="text";}
+      wrap.append(lbl,input);const hintEl=document.createElement("div");hintEl.className="hint";hintEl.textContent=hint;lbl.appendChild(hintEl);fields.appendChild(wrap);
+    });
+  }
+  function limpiar(){
+    $("#resultValue").textContent="Tu resultado aparecerá aquí";$("#resultHint").textContent="Completa los datos y ejecuta el algoritmo.";
+    $("#resultStatus").textContent="EN ESPERA";$("#resultPlaceholder").classList.remove("hidden");$("#visual").classList.add("hidden");$("#visual").innerHTML="";
+    $("#trace").classList.add("hidden");$("#trace").textContent="";$("#traceEmpty").classList.remove("hidden");$("#traceCount").textContent="0 pasos";$("#errorBox").classList.add("hidden");
+  }
+  function secuencia(texto){return texto.trim()?texto.trim().split(/\s+/):[]}
+  function mostrarVisual(data){
+    const visual=$("#visual");visual.innerHTML="";visual.classList.add("hidden");
+    if(!data.visualizacion)return;
+    const v=data.visualizacion;
+    if(actual.id===19){
+      const grid=document.createElement("div");grid.className="maze";
+      v.laberinto.forEach((fila,r)=>fila.forEach((celda,c)=>{
+        const el=document.createElement("div");el.className="cell";const esInicio=r===0&&c===0,esSalida=r===fila.length-1&&c===fila.length-1;
+        if(celda===1)el.classList.add("wall");else if(esInicio)el.classList.add("start");else if(esSalida)el.classList.add("exit");else if(v.camino[r][c])el.classList.add("path");
+        el.textContent=esInicio?"S":esSalida?"E":celda===1?"":"·";grid.appendChild(el);
+      }));
+      visual.append(grid);const legend=document.createElement("div");legend.className="legend";legend.innerHTML='<span><i></i> Pared</span><span><i class="lg-path"></i> Ruta</span><span><i class="lg-end"></i> Inicio / salida</span>';visual.append(legend);
+    }else if(actual.id===16){
+      const moves=document.createElement("div");moves.className="moves";
+      v.forEach((paso,i)=>{const item=document.createElement("div");item.className="move";item.innerHTML=`<b>PASO ${i+1}</b>`;item.append(document.createTextNode(paso));moves.appendChild(item)});visual.append(moves);
+    }else if(actual.id===18){
+      const perms=document.createElement("div");perms.className="permutations";
+      v.forEach(p=>{const el=document.createElement("span");el.className="perm";el.textContent=p;perms.appendChild(el)});visual.append(perms);
+    }else if(actual.id===20){
+      const tree=document.createElement("div");tree.className="tree";
+      [["1"],["2","3"],["4","5","6","7"]].forEach((fila,i)=>{const row=document.createElement("div");row.className="tree-row";fila.forEach(n=>{const node=document.createElement("span");node.className="tree-node"+(i===0?" root":"");node.textContent=n;row.append(node)});tree.append(row)});
+      const list=document.createElement("div");list.className="traversals";
+      [["Preorden",v.preorden],["Inorden",v.inorden],["Postorden",v.postorden]].forEach(([name,order])=>{const row=document.createElement("div");row.className="traversal";const label=document.createElement("b");label.textContent=name;const seq=document.createElement("span");seq.className="sequence";secuencia(order).forEach(n=>{const tag=document.createElement("i");tag.textContent=n;seq.append(tag)});row.append(label,seq);list.append(row)});
+      visual.append(tree,list);
+    }
+    visual.classList.remove("hidden");
+  }
+  $("#exerciseForm").addEventListener("submit",async event=>{
+    event.preventDefault();const button=$("#runButton");button.disabled=true;button.querySelector("span").textContent="Calculando…";$("#errorBox").classList.add("hidden");
+    try{
+      const response=await fetch(`/api/ejercicio/${actual.id}`,{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded;charset=UTF-8"},body:new URLSearchParams(new FormData(event.currentTarget))});
+      const data=await response.json();if(!response.ok)throw new Error(data.error||"No se pudo ejecutar el ejercicio.");
+      $("#resultValue").textContent=data.resultado;$("#resultHint").textContent="Ejecución completada correctamente.";$("#resultStatus").textContent="COMPLETADO";$("#resultPlaceholder").classList.add("hidden");
+      $("#trace").textContent=data.traza||"Sin pasos adicionales.";$("#trace").classList.remove("hidden");$("#traceEmpty").classList.add("hidden");
+      const pasos=data.traza?data.traza.split("\n").filter(Boolean).length:0;$("#traceCount").textContent=`${pasos} ${pasos===1?"paso":"pasos"}`;mostrarVisual(data);
+    }catch(error){$("#errorBox").textContent=error.message;$("#errorBox").classList.remove("hidden");}
+    finally{button.disabled=false;button.querySelector("span").textContent="Ejecutar recursividad";}
+  });
+  $("#clearButton").addEventListener("click",()=>{limpiar();$("#fields input").forEach(i=>i.value=i.dataset.default)});
+  $("#search").addEventListener("input",event=>dibujarNavegacion(event.target.value));
+  $("#menuToggle").addEventListener("click",()=>$("#app").classList.toggle("menu-open"));
+  seleccionar(1);
+</script>
+</body>
+</html>
